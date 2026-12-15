@@ -147,10 +147,10 @@ Manager rather than by unpacking a tarball.
 # On the SCO box, as root:
 mkdir -p /tmp/vols/TAPE
 cd /tmp/vols/TAPE
-BASE=https://github.com/scoexpert/Midnight-Commander-4.8.14-for-SCO-OpenServer-5/releases/download/v1.0.0
+BASE=https://github.com/scoexpert/Midnight-Commander-4.8.14-for-SCO-OpenServer-5/releases/download/v2.0.0
 for v in 000 001 002; do /usr/local/bin/curl -LO $BASE/VOL.000.$v; done
 
-/etc/custom -i -z /tmp/vols/TAPE -p Tachytelic:MC
+/etc/custom -i -z /tmp/vols/TAPE -p Scoexpert:MC
 ```
 
 The same three files are in `vols/` in this repository, if you would rather
@@ -159,20 +159,29 @@ clone than download.
 Check it, and remove it, with:
 
 ```sh
-/etc/custom -p Tachytelic:MC -v strict
-/etc/custom -p Tachytelic:MC -r
+/etc/custom -p Scoexpert:MC -v strict
+/etc/custom -p Scoexpert:MC -r
 ```
 
-Files land under `/opt/K/Tachytelic/MC/4.8.14/`, with `/usr/local/bin/mc`,
+Files land under `/opt/K/Scoexpert/MC/4.8.14/`, with `/usr/local/bin/mc`,
 `mcedit`, `mcview`, `mcdiff` and the man pages exported to `/usr/local`. The
-VOLs build has `/opt/K/Tachytelic/MC/4.8.14` compiled in as its prefix, so its
+VOLs build has `/opt/K/Scoexpert/MC/4.8.14` compiled in as its prefix, so its
 data files are found where `custom` puts them and no separate copy is needed
 under `/usr/local`.
+
+Because the vendor name is part of that compiled-in path, **the package cannot
+be moved to a new vendor by repacking it**: the binary has to be rebuilt. A
+package repacked from an old binary installs cleanly, passes
+`custom -v strict`, starts, and then has no syntax highlighting, no extension
+bindings and none of the extfs helpers, because it is looking for them under a
+directory the new package never creates. `mc -F` is the check: every path it
+lists under *System data* must match the vendor and version actually
+installed. This is why moving from the old vendor name was a major version.
 
 To rebuild the media:
 
 ```sh
-PREFIX=/opt/K/Tachytelic/MC/4.8.14 ./build.sh
+PREFIX=/opt/K/Scoexpert/MC/4.8.14 ./build.sh
 cp -r install /u1/stage/mc
 cd /u1/stage/mc/bin && for b in mcedit mcview mcdiff; do rm -f $b; cp mc $b; done
 sh /u1/mkvol.sh -c MC -V 4.8.14 -t /u1/stage/mc -d "GNU Midnight Commander 4.8.14"
@@ -198,7 +207,7 @@ It fetches the two upstream tarballs if they are absent, applies
 To build the tree the VOLs package is made from:
 
 ```sh
-PREFIX=/opt/K/Tachytelic/MC/4.8.14 ./build.sh
+PREFIX=/opt/K/Scoexpert/MC/4.8.14 ./build.sh
 ```
 
 ### What it needs
@@ -274,7 +283,7 @@ machine, a Proxmox virtio-scsi guest running 5.0.7. The full VOLs lifecycle
 was exercised there: `custom -i -z` installed and created the export symlinks,
 `custom -v strict` reported 0 discrepancies, all four commands ran through
 `/usr/local/bin`, and `custom -r` removed every file and symlink, leaving no
-`/opt/K/Tachytelic/MC`.
+`/opt/K/Scoexpert/MC`.
 
 ## See also
 
