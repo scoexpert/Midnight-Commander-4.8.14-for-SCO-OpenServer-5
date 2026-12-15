@@ -82,7 +82,7 @@ a Tk frontend and the OS/2, NT and DOS ports. All gone by 4.6.
 
 ```sh
 # On the SCO box, as root:
-/usr/local/bin/curl -LO https://github.com/scoexpert/Midnight-Commander-4.8.14-for-SCO-OpenServer-5/releases/download/v1.0.0/mc-4.8.14-sco.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Midnight-Commander-4.8.14-for-SCO-OpenServer-5/releases/download/v1.0.1/mc-4.8.14-sco.tar.gz
 gtar xzf mc-4.8.14-sco.tar.gz
 mv install /usr/local/mc-4.8.14
 ```
@@ -104,6 +104,21 @@ done
 ```
 
 Nothing here displaces a stock tool: OpenServer ships no mc.
+
+Every directory is installed 0755 and every file world readable, so a user
+other than root can run mc and read the helper scripts and syntax files it
+needs at run time.
+
+### Two helper scripts that cannot run here
+
+`mc` ships 42 external filesystem helpers under `libexec/mc/extfs.d/`. Of
+those, 31 are `/bin/sh` scripts and 11 are perl, and both interpreters are on
+a stock OpenServer box, so those work. Two are python and OpenServer has no
+`/usr/bin/python`: `uc1541`, which browses Commodore 1541 disk images, and
+`s3+`, which browses Amazon S3 and would need the `boto` module as well.
+Nothing else depends on them. Installing one of the Python ports and
+symlinking `/usr/bin/python` would bring them back, but neither is likely to
+be missed.
 
 Man pages are at `/usr/local/mc-4.8.14/share/man/man1/`. SCO's `man` takes its
 search path from `MANPATH`:
