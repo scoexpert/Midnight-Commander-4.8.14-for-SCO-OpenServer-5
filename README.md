@@ -145,16 +145,14 @@ Manager rather than by unpacking a tarball.
 
 ```sh
 # On the SCO box, as root:
-mkdir -p /tmp/vols/TAPE
-cd /tmp/vols/TAPE
-BASE=https://github.com/scoexpert/Midnight-Commander-4.8.14-for-SCO-OpenServer-5/releases/download/v2.0.0
-for v in 000 001 002; do /usr/local/bin/curl -LO $BASE/VOL.000.$v; done
-
-/etc/custom -i -z /tmp/vols/TAPE -p Scoexpert:MC
+/usr/local/bin/curl -LO https://github.com/scoexpert/Midnight-Commander-4.8.14-for-SCO-OpenServer-5/releases/download/v2.0.0/mc-4.8.14-vols.tar.gz
+/bin/gunzip -c mc-4.8.14-vols.tar.gz | /usr/bin/tar xf -
+/etc/custom -i -z `pwd`/mc-4.8.14-vols -p Scoexpert:MC
 ```
 
-The same three files are in `vols/` in this repository, if you would rather
-clone than download.
+From `v2.0.0` the media ships as one archive rather than three bare
+`VOL.000.NNN` files, which is what every other package here does. The files
+inside are the same three.
 
 Check it, and remove it, with:
 

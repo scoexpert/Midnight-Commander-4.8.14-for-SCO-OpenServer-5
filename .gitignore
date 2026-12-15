@@ -9,6 +9,12 @@ mc-4.8.14.tar.bz2
 slang-2.3.3.tar.bz2
 prebuilt/*.tar.gz
 
+# The package media. Built by vols/build-vols.sh and distributed through the
+# GitHub release, not carried in git: it is 5 MB per version and regenerable.
+vols/VOL.000.*
+vols/*.files
+vols/*.sum
+
 *.swp
 *~
 .DS_Store
