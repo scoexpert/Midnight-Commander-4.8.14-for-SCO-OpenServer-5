@@ -77,12 +77,12 @@ a Tk frontend and the OS/2, NT and DOS ports. All gone by 4.6.
 
 ## Install
 
-> **Fresh SCO box?** Install [curl with TLS](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5)
-> and [tar](https://github.com/tachytelic/Tar-1.34-for-SCO-OpenServer-5) first.
+> **Fresh SCO box?** Install [curl with TLS](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5)
+> and [tar](https://github.com/scoexpert/Tar-1.34-for-SCO-OpenServer-5) first.
 
 ```sh
 # On the SCO box, as root:
-/usr/local/bin/curl -LO https://github.com/tachytelic/Midnight-Commander-4.8.14-for-SCO-OpenServer-5/releases/download/v1.0.0/mc-4.8.14-sco.tar.gz
+/usr/local/bin/curl -LO https://github.com/scoexpert/Midnight-Commander-4.8.14-for-SCO-OpenServer-5/releases/download/v1.0.0/mc-4.8.14-sco.tar.gz
 gtar xzf mc-4.8.14-sco.tar.gz
 mv install /usr/local/mc-4.8.14
 ```
@@ -132,7 +132,7 @@ Manager rather than by unpacking a tarball.
 # On the SCO box, as root:
 mkdir -p /tmp/vols/TAPE
 cd /tmp/vols/TAPE
-BASE=https://github.com/tachytelic/Midnight-Commander-4.8.14-for-SCO-OpenServer-5/releases/download/v1.0.0
+BASE=https://github.com/scoexpert/Midnight-Commander-4.8.14-for-SCO-OpenServer-5/releases/download/v1.0.0
 for v in 000 001 002; do /usr/local/bin/curl -LO $BASE/VOL.000.$v; done
 
 /etc/custom -i -z /tmp/vols/TAPE -p Tachytelic:MC
@@ -263,11 +263,11 @@ was exercised there: `custom -i -z` installed and created the export symlinks,
 
 ## See also
 
-- [curl 7.88.1 for SCO](https://github.com/tachytelic/curl-7.88.1-for-SCO-OpenServer-5),
+- [curl 7.88.1 for SCO](https://github.com/scoexpert/curl-7.88.1-for-SCO-OpenServer-5),
   the prerequisite for the downloads above, and
-  [tar 1.34 for SCO](https://github.com/tachytelic/Tar-1.34-for-SCO-OpenServer-5)
+  [tar 1.34 for SCO](https://github.com/scoexpert/Tar-1.34-for-SCO-OpenServer-5)
   to unpack them.
-- [OpenSSH 10.5p1 for SCO](https://github.com/tachytelic/OpenSSH-10.5p1-for-SCO-OpenServer-5),
+- [OpenSSH 10.5p1 for SCO](https://github.com/scoexpert/OpenSSH-10.5p1-for-SCO-OpenServer-5),
   which is what mc's `fish` and `sftp` filesystems talk to.
 - [More SCO OpenServer 5 binaries](https://scoexpert.com/guides/sco-openserver-5-binaries/),
   the hub for all of these.
